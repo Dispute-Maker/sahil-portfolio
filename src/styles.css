@@ -413,6 +413,89 @@ html, body {
   transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Contact form toast slide-up / fade-in and auto-dismiss progress */
+@keyframes contact-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.85rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes contact-toast-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}
+
+@keyframes contact-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.contact-toast {
+  animation: contact-toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.contact-toast[data-state="closing"] {
+  animation: contact-toast-out 220ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.contact-toast-progress {
+  animation: contact-toast-progress var(--toast-duration, 4000ms) linear forwards;
+}
+
+/* Comic-book editorial confirmation panel pop-in & halftone accents */
+@keyframes comic-panel-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0.9rem, 0) scale(0.93) rotate(-1.2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -0.15rem, 0) scale(1.015) rotate(0.35deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.comic-panel-pop {
+  transform-origin: left center;
+  animation: comic-panel-pop 420ms cubic-bezier(0.18, 1.15, 0.36, 1) forwards;
+}
+
+.comic-halftone {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-foreground) 18%, transparent) 1.1px,
+    transparent 1.1px
+  );
+  background-size: 7px 7px;
+}
+
+.comic-halftone-subtle {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-foreground) 14%, transparent) 1.15px,
+    transparent 1.15px
+  );
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 100%, rgb(0 0 0 / 0.85) 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 100% 100%, rgb(0 0 0 / 0.85) 0%, transparent 72%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heading-reveal .hr-num,
   .heading-reveal .hr-title,
@@ -424,7 +507,10 @@ html, body {
   .accent-pulse,
   .hero-float,
   .hero-particle-float,
-  .hero-particle-spin {
+  .hero-particle-spin,
+  .contact-toast,
+  .contact-toast-progress,
+  .comic-panel-pop {
     animation: none !important;
   }
   .hero-character-wink {
