@@ -1,5 +1,12 @@
-import { type CSSProperties, useEffect, useRef } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import heroCharacter from "@/assets/hero-character.webp";
+import heroCharacterWink from "@/assets/hero-character-wink.png";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -136,6 +143,8 @@ const PARTICLES: readonly ParticleConfig[] = [
 const REPEL_RADIUS = 155;
 const MAX_REPEL_PUSH = 30;
 const EPSILON = 0.08;
+const WINK_FADE_IN_MS = 140;
+const WINK_HOLD_MS = 100;
 
 /**
  * Standalone editorial character illustration with localized, cursor-reactive
@@ -146,6 +155,47 @@ export function HeroCharacter({ className }: { className?: string }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const characterParallaxRef = useRef<HTMLDivElement | null>(null);
   const particleRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [isWinking, setIsWinking] = useState(false);
+  const isPointerInsideRef = useRef(false);
+  const hasWinkedOnHoverRef = useRef(false);
+  const winkTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const preload = new Image();
+    preload.src = heroCharacterWink;
+
+    return () => {
+      if (winkTimerRef.current !== null) {
+        window.clearTimeout(winkTimerRef.current);
+        winkTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleCharacterPointerEnter = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isPointerInsideRef.current || hasWinkedOnHoverRef.current) return;
+
+    isPointerInsideRef.current = true;
+    hasWinkedOnHoverRef.current = true;
+
+    if (winkTimerRef.current !== null) {
+      window.clearTimeout(winkTimerRef.current);
+    }
+
+    setIsWinking(true);
+    winkTimerRef.current = window.setTimeout(() => {
+      setIsWinking(false);
+      winkTimerRef.current = null;
+    }, WINK_FADE_IN_MS + WINK_HOLD_MS);
+  };
+
+  const handleCharacterPointerLeave = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    isPointerInsideRef.current = false;
+    hasWinkedOnHoverRef.current = false;
+  };
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -347,16 +397,34 @@ export function HeroCharacter({ className }: { className?: string }) {
       </div>
 
       {/* Standalone character artwork */}
-      <div ref={characterParallaxRef} className="relative z-10 w-full motion-reduce:transform-none">
-        <img
-          src={heroCharacter}
-          alt={`Editorial illustration of ${site.name} wearing glasses and a black t-shirt with crossed arms against electric-lime geometric accents`}
-          width={770}
-          height={857}
-          decoding="async"
-          fetchPriority="high"
-          className="hero-float hero-character-mask pointer-events-none mx-auto block h-auto max-h-[52svh] w-full object-contain sm:max-h-[56svh] md:max-h-[clamp(24rem,68svh,39rem)]"
-        />
+      <div
+        ref={characterParallaxRef}
+        className="relative z-10 w-full motion-reduce:transform-none"
+        onPointerEnter={handleCharacterPointerEnter}
+        onPointerLeave={handleCharacterPointerLeave}
+      >
+        <div className="hero-float relative w-full">
+          <img
+            src={heroCharacter}
+            alt={`Editorial illustration of ${site.name} wearing glasses and a black t-shirt with crossed arms against electric-lime geometric accents`}
+            width={770}
+            height={857}
+            decoding="async"
+            fetchPriority="high"
+            className="hero-character-mask pointer-events-none mx-auto block h-auto max-h-[52svh] w-full object-contain sm:max-h-[56svh] md:max-h-[clamp(24rem,68svh,39rem)]"
+          />
+          <img
+            src={heroCharacterWink}
+            alt=""
+            aria-hidden="true"
+            width={770}
+            height={857}
+            decoding="async"
+            loading="eager"
+            data-winking={isWinking ? "true" : "false"}
+            className="hero-character-mask hero-character-wink pointer-events-none absolute inset-0 mx-auto block h-full w-full object-contain"
+          />
+        </div>
       </div>
 
       {/* Front-layer subtle lime geometric particles */}

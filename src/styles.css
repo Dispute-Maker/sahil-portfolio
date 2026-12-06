@@ -401,6 +401,18 @@ html, body {
     hero-particle-spin 26s linear infinite;
 }
 
+/* One-shot opacity crossfade for Hero character wink image */
+.hero-character-wink {
+  opacity: 0;
+  transition: opacity 170ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+.hero-character-wink[data-winking="true"] {
+  opacity: 1;
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heading-reveal .hr-num,
   .heading-reveal .hr-title,
@@ -414,6 +426,10 @@ html, body {
   .hero-particle-float,
   .hero-particle-spin {
     animation: none !important;
+  }
+  .hero-character-wink {
+    opacity: 0 !important;
+    transition: none !important;
   }
   .cursor-grid-reveal { display: none !important; }
 }
