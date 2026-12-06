@@ -4,12 +4,13 @@ import { Action, Reveal, Section, SectionHeading, Text } from "@/components/prim
 export function LeadMagnet() {
   return (
     <Section id="roadmap" divided className="scroll-mt-16">
-      <div className="border border-foreground bg-surface">
+      <SectionHeading animated index="06" title="Developer toolkit" />
+
+      <div className="mt-10 border border-foreground bg-surface md:mt-14">
         <div className="grid gap-10 p-6 md:grid-cols-12 md:gap-8 md:p-12 lg:p-16">
           <div className="md:col-span-8">
-            <SectionHeading animated index="06" title="Developer toolkit" />
             <Reveal delay={80}>
-              <h2 className="type-h1 mt-8 uppercase">
+              <h2 className="type-h1 uppercase">
                 Want to know
                 <br />
                 how I build<span className="text-accent">?</span>
@@ -17,8 +18,9 @@ export function LeadMagnet() {
             </Reveal>
             <Reveal delay={160}>
               <Text className="mt-6 max-w-lg text-muted-foreground">
-                Get my full-stack roadmap: the tools, the order I learned them in, and the
-                projects that made each step click. No fluff — just the path.
+                Curiosity drives me, but building is what moves me forward. I keep learning, take on
+                new challenges, and turn ideas into real projects — always looking for what&apos;s
+                next.
               </Text>
             </Reveal>
           </div>
@@ -29,7 +31,7 @@ export function LeadMagnet() {
           >
             <Action asChild size="lg" variant="accent" className="group w-full md:w-auto">
               <a href="#contact">
-                Get my roadmap
+                Contact me
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </Action>

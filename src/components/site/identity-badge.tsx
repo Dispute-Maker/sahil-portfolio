@@ -1,5 +1,7 @@
+import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import portrait from "@/assets/portrait.jpg";
+import { Action } from "@/components/primitives";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -88,17 +90,22 @@ export function IdentityBadge({ className }: { className?: string }) {
           <span aria-hidden className="absolute right-3 bottom-3 size-2 bg-accent accent-pulse" />
         </div>
 
-        {/* Identity */}
-        <div className="px-4 pt-4 pb-5">
-          <p className="text-xl leading-none font-medium tracking-tight uppercase">{site.name}</p>
-          <p className="type-label mt-2 text-muted-foreground">{site.role}</p>
-          <div className="mt-5 flex items-center justify-between">
+        {/* Identity & resume download */}
+        <div className="px-4 pt-4 pb-4">
+          <p className="type-label text-muted-foreground">{site.role}</p>
+          <div className="mt-3 flex items-center justify-between">
             <span className="type-meta text-muted-foreground">Based in India</span>
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden className="size-1.5 rounded-full bg-accent accent-pulse" />
               <span className="type-meta">Available</span>
             </span>
           </div>
+          <Action asChild size="sm" variant="solid" className="group mt-4 w-full">
+            <a href="/resume.pdf" download="Sahil-Barve-Resume.pdf">
+              <Download className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+              Resume
+            </a>
+          </Action>
         </div>
       </div>
 

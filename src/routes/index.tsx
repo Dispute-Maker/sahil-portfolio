@@ -3,6 +3,7 @@ import { About } from "@/components/site/about";
 import { Contact } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
 import { Hero } from "@/components/site/hero";
+import { InteractiveGridBackground } from "@/components/site/interactive-grid-background";
 import { LeadMagnet } from "@/components/site/lead-magnet";
 import { Navigation } from "@/components/site/navigation";
 import { Showcase } from "@/components/site/showcase";
@@ -27,19 +28,22 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative isolate min-h-screen bg-background">
+      <InteractiveGridBackground />
       <Navigation />
-      <main>
-        <Hero />
-        <About />
-        <WhatIDo />
-        <Showcase />
-        <Skills />
-        <Tools />
-        <LeadMagnet />
-        <Contact />
-      </main>
-      <Footer />
+      <div className="relative z-10">
+        <main>
+          <Hero />
+          <About />
+          <WhatIDo />
+          <Showcase />
+          <Skills />
+          <Tools />
+          <LeadMagnet />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }

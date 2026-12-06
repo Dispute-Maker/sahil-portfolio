@@ -1,72 +1,106 @@
+import type { ComponentType } from "react";
 import {
-  Chrome,
-  Code2,
-  Database,
-  Figma,
-  GitBranch,
-  Github,
-  Package,
-  Send,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+  FigmaIcon,
+  GitHubIcon,
+  GitIcon,
+  LovableIcon,
+  N8nIcon,
+  NpmIcon,
+  PostmanIcon,
+  ViteIcon,
+  VsCodeIcon,
+  type ToolIconProps,
+} from "@/components/site/tool-icons";
 
 export const journey = [
-  { step: "Learning", note: "Fundamentals, curiosity, endless tabs." },
-  { step: "Building", note: "Shipping small things, then bigger things." },
-  { step: "Experimenting", note: "Breaking patterns to understand them." },
-  { step: "Full-Stack", note: "Owning products from database to pixel." },
-  { step: "What's next?", note: "Let's find out together." },
+  {
+    step: "Building",
+    note: "Turning ideas into practical applications through hands-on projects.",
+  },
+  {
+    step: "Exploring",
+    note: "Discovering new possibilities in technology, AI, and automation.",
+  },
+  {
+    step: "Problem Solving",
+    note: "Breaking down complex problems into practical solutions.",
+  },
 ] as const;
 
 export const focusAreas = [
   {
     index: "01",
     title: "Frontend",
-    description:
-      "Interfaces that feel considered — accessible, fast, and typographically precise. React, motion and design systems.",
+    description: "Creating intuitive, responsive, and user-friendly digital experiences.",
   },
   {
     index: "02",
     title: "Backend",
     description:
-      "APIs and data models that stay calm under load. Auth, realtime, caching and the boring parts done properly.",
+      "Understanding application logic, server-side architecture, and how systems work behind the interface.",
   },
   {
     index: "03",
     title: "Full-Stack",
-    description:
-      "End-to-end ownership: from schema to deployment. One person, one coherent product, no hand-offs lost in translation.",
+    description: "Connecting frontend, backend, and databases to build complete applications.",
   },
   {
     index: "04",
-    title: "Experiment",
+    title: "Automation & AI",
     description:
-      "Prototypes, AI-assisted tools and creative code. Small bets that keep the craft sharp and the ideas fresh.",
+      "Exploring intelligent workflows, AI integrations, and ways to automate practical tasks.",
   },
 ] as const;
 
 export const skillGroups = [
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Motion", "Redux / Zustand"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "WebSockets", "Authentication", "Serverless"] },
-  { group: "Database / Services", items: ["MongoDB", "PostgreSQL", "Prisma", "Appwrite", "Firebase", "Stripe"] },
-  { group: "Programming", items: ["JavaScript", "TypeScript", "Python", "Java", "C++", "SQL"] },
+  {
+    index: "01",
+    group: "Frontend",
+    items: ["HTML", "CSS", "JavaScript", "React.js", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    index: "02",
+    group: "Backend",
+    items: ["Node.js", "Express.js", "REST APIs", "EJS"],
+  },
+  {
+    index: "03",
+    group: "Databases & Cloud Services",
+    items: ["MongoDB", "MySQL", "Mongoose", "MongoDB Atlas", "Cloudinary", "Backblaze B2"],
+  },
+  {
+    index: "04",
+    group: "Automation & AI",
+    items: [
+      "n8n",
+      "Webhooks",
+      "Google Apps Script",
+      "AI Integrations",
+      "AI-Assisted Coding",
+      "Prompt Engineering",
+    ],
+  },
+  {
+    index: "05",
+    group: "Deployment & Hosting",
+    items: ["Vercel", "Render", "AWS"],
+  },
 ] as const;
 
-export const tools: { name: string; icon: LucideIcon }[] = [
-  { name: "VS Code", icon: Code2 },
-  { name: "Git", icon: GitBranch },
-  { name: "GitHub", icon: Github },
-  { name: "Vite", icon: Zap },
-  { name: "npm", icon: Package },
-  { name: "Postman", icon: Send },
-  { name: "Figma", icon: Figma },
-  { name: "Chrome DevTools", icon: Chrome },
-  { name: "Appwrite", icon: Database },
+export const tools: { name: string; icon: ComponentType<ToolIconProps> }[] = [
+  { name: "VS Code", icon: VsCodeIcon },
+  { name: "Git", icon: GitIcon },
+  { name: "GitHub", icon: GitHubIcon },
+  { name: "Vite", icon: ViteIcon },
+  { name: "npm", icon: NpmIcon },
+  { name: "Postman", icon: PostmanIcon },
+  { name: "Figma", icon: FigmaIcon },
+  { name: "Lovable", icon: LovableIcon },
+  { name: "n8n", icon: N8nIcon },
 ];
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/sahilbarve", handle: "@sahilbarve" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/sahilbarve", handle: "/in/sahilbarve" },
-  { label: "Email", href: "mailto:hello@sahilbarve.dev", handle: "hello@sahilbarve.dev" },
+  { label: "GitHub", href: "https://github.com/Dispute-Maker", handle: "@Dispute-Maker" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sahilbarve/", handle: "/in/sahilbarve" },
+  { label: "Email", href: "mailto:officialdispute@gmail.com", handle: "officialdispute@gmail.com" },
 ] as const;

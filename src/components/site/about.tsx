@@ -11,20 +11,25 @@ export function About() {
         <div className="md:col-span-7">
           <Reveal>
             <h2 className="type-h1">
-              I&apos;M SAHIL<span className="text-accent">.</span>
+              TURNING CURIOSITY INTO CODE<span className="text-accent">.</span>
             </h2>
           </Reveal>
           <Reveal delay={100}>
             <Text className="mt-8 max-w-xl text-muted-foreground">
-              A full-stack developer who cares about the whole product — the data model, the
-              API, and the last pixel of the interface. I started by taking things apart to see
-              how they worked; I still do, I just put them back together better now.
+              I&apos;m an MCA student who learns best by getting things to work — and figuring out
+              why they don&apos;t.
             </Text>
           </Reveal>
           <Reveal delay={180}>
             <Text className="mt-5 max-w-xl text-muted-foreground">
-              I like calm interfaces, honest engineering, and shipping things people actually
-              use. Currently exploring realtime systems and AI-assisted tooling.
+              I spend most of my time building projects, exploring backend development with Node.js,
+              working with databases, and experimenting with AI-powered tools and automation.
+            </Text>
+          </Reveal>
+          <Reveal delay={260}>
+            <Text className="mt-5 max-w-xl text-muted-foreground">
+              I don&apos;t have everything figured out yet. I&apos;m here to keep learning, build
+              things I&apos;m proud of, and turn what I learn into something real.
             </Text>
           </Reveal>
         </div>
@@ -32,7 +37,7 @@ export function About() {
         <ol className="md:col-span-4 md:col-start-9" aria-label="Journey">
           {journey.map((item, i) => (
             <Reveal as="li" key={item.step} delay={i * 80} className="group">
-              <div className="flex items-baseline justify-between gap-4 border-b border-border py-4 transition-colors group-hover:border-foreground">
+              <div className="flex items-baseline justify-between gap-4 border-b border-border py-5 transition-colors group-hover:border-foreground">
                 <div>
                   <p className="text-lg font-medium tracking-tight uppercase md:text-xl">
                     {item.step}
@@ -42,11 +47,11 @@ export function About() {
                 <span className="type-meta text-muted-foreground">0{i + 1}</span>
               </div>
               {i < journey.length - 1 ? (
-                <div className="flex justify-center py-1" aria-hidden>
+                <div className="flex justify-center py-1.5" aria-hidden>
                   <ArrowDown className="size-3.5 text-muted-foreground" />
                 </div>
               ) : (
-                <div className="flex justify-center py-2" aria-hidden>
+                <div className="flex justify-center py-2.5" aria-hidden>
                   <span className="size-2 bg-accent" />
                 </div>
               )}

@@ -1,19 +1,19 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Action, Container, LabelTag, Text } from "@/components/primitives";
 import { site } from "@/data/site";
-import { IdentityBadge } from "./identity-badge";
+import { HeroCharacter } from "./hero-character";
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-svh flex-col justify-center pt-28 pb-24 md:pt-36 md:pb-28"
+      className="relative flex min-h-[min(100svh,56rem)] flex-col justify-center overflow-x-clip pt-24 pb-20 md:pt-28 md:pb-24"
     >
-      <Container>
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8 lg:items-center">
-          <div className="md:col-span-8">
+      <Container className="relative z-10">
+        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-10">
+          <div className="md:col-span-6 lg:col-span-6">
             <div className="reveal" style={{ animationDelay: "60ms" }}>
-              <LabelTag marker>Portfolio — 2026</LabelTag>
+              <LabelTag marker>Portfolio</LabelTag>
             </div>
 
             <h1 className="type-display mt-6 md:mt-8">
@@ -38,7 +38,7 @@ export function Hero() {
               className="reveal mt-8 max-w-lg text-muted-foreground md:mt-10"
               style={{ animationDelay: "460ms" }}
             >
-              Building modern digital experiences through code, design and technology.
+              Turning curiosity into code.
             </Text>
 
             <div
@@ -57,16 +57,13 @@ export function Hero() {
             </div>
           </div>
 
-          <div
-            className="reveal-soft flex justify-start md:col-span-4 md:justify-end"
-            style={{ animationDelay: "700ms" }}
-          >
-            <IdentityBadge />
+          <div className="flex items-center justify-center md:col-span-6 md:justify-end lg:col-span-6">
+            <HeroCharacter />
           </div>
         </div>
       </Container>
 
-      <Container className="absolute inset-x-0 bottom-8 md:bottom-10">
+      <Container className="pointer-events-none absolute inset-x-0 bottom-6 z-10 md:bottom-8">
         <div className="reveal-soft flex items-center gap-3" style={{ animationDelay: "900ms" }}>
           <ArrowDown className="scroll-hint size-4 text-muted-foreground" aria-hidden />
           <span className="type-label text-muted-foreground">Scroll</span>

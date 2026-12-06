@@ -28,7 +28,7 @@ export function Contact() {
   const onSubmit = (values: FormValues) => {
     const subject = encodeURIComponent(`Portfolio enquiry from ${values.name}`);
     const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
-    window.location.href = `mailto:hello@sahilbarve.dev?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:officialdispute@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
@@ -54,7 +54,7 @@ export function Contact() {
               <div>
                 <p className="text-lg font-medium tracking-tight">Thanks — your email app should be open.</p>
                 <p className="type-small mt-1 text-muted-foreground">
-                  If it didn&apos;t open, write to me directly at hello@sahilbarve.dev.
+                  If it didn&apos;t open, write to me directly at officialdispute@gmail.com.
                 </p>
               </div>
             </div>
