@@ -7,22 +7,39 @@ import { site } from "@/data/site";
 export function Footer() {
   return (
     <footer className="border-t border-foreground">
-      <Container className="grid gap-10 py-12 md:grid-cols-12 md:gap-8 md:py-16">
-        <div className="md:col-span-5">
-          <a href="#top" className="text-2xl font-semibold tracking-tight" aria-label="Back to top">
-            SB<span className="text-accent">.</span>
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-8 py-9 md:grid-cols-12 md:gap-8 md:py-16">
+        <div className="col-span-2 flex items-start justify-between gap-4 md:col-span-5 md:block">
+          <div>
+            <a
+              href="#top"
+              className="text-2xl font-semibold tracking-tight"
+              aria-label="Back to top"
+            >
+              SB<span className="text-accent">.</span>
+            </a>
+            <p className="type-small mt-3 max-w-xs text-muted-foreground md:mt-4">
+              {site.name} — {site.role}. Designed and built with care, code and coffee.
+            </p>
+          </div>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="flex size-11 shrink-0 items-center justify-center border border-border transition-colors hover:border-foreground hover:bg-accent md:hidden"
+          >
+            <ArrowUp className="size-4" />
           </a>
-          <p className="type-small mt-4 max-w-xs text-muted-foreground">
-            {site.name} — {site.role}. Designed and built with care, code and coffee.
-          </p>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-3">
+        <nav aria-label="Footer" className="col-span-1 md:col-span-3">
           <p className="type-label text-muted-foreground">Sitemap</p>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-3 space-y-1.5 md:mt-4 md:space-y-2">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <TextLink plain href={l.href} className="text-sm">
+                <TextLink
+                  plain
+                  href={l.href}
+                  className="inline-flex min-h-8 items-center text-sm md:min-h-0"
+                >
                   {l.label}
                 </TextLink>
               </li>
@@ -30,9 +47,9 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="md:col-span-3">
+        <div className="col-span-1 md:col-span-3">
           <p className="type-label text-muted-foreground">Elsewhere</p>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-3 space-y-1.5 md:mt-4 md:space-y-2">
             {socials.map((s) => (
               <li key={s.label}>
                 <TextLink
@@ -40,7 +57,7 @@ export function Footer() {
                   href={s.href}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="text-sm"
+                  className="inline-flex min-h-8 items-center text-sm md:min-h-0"
                 >
                   {s.label}
                 </TextLink>
@@ -49,7 +66,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="flex items-start justify-start md:col-span-1 md:justify-end">
+        <div className="hidden items-start justify-start md:col-span-1 md:flex md:justify-end">
           <a
             href="#top"
             aria-label="Back to top"
@@ -61,7 +78,7 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-border">
-        <Container className="flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between md:gap-2 md:py-5">
           <span className="type-meta text-muted-foreground">
             © 2026 {site.name}. All rights reserved.
           </span>

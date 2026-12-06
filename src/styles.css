@@ -74,8 +74,15 @@
   --destructive-foreground: oklch(0.975 0.008 95.5);
 
   /* Spacing rhythm */
-  --gutter: 1.25rem;
-  --section-y: 4.5rem;
+  --gutter: 1rem;
+  --section-y: 3rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 1.5rem;
+    --section-y: 3.75rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -132,14 +139,14 @@
 }
 
 @utility type-h1 {
-  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-size: clamp(1.875rem, 6vw, 4.5rem);
   line-height: 1;
   letter-spacing: -0.035em;
   font-weight: 500;
 }
 
 @utility type-h2 {
-  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(1.45rem, 4vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
   font-weight: 500;
@@ -278,6 +285,34 @@
 
 html, body {
   overflow-x: clip;
+}
+
+/* Smooth touch-friendly horizontal scroll rails for mobile/tablet collections */
+.mobile-rail {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+.mobile-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-rail-md .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mobile-rail-lg .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Motion pass: section headings (number + rule first, then title) */

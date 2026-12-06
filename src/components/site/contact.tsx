@@ -108,14 +108,14 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
       <SectionHeading animated index="07" title="Contact" />
 
       <Reveal delay={80}>
-        <h2 className="type-display mt-8 uppercase md:mt-10">
+        <h2 className="type-display mt-6 uppercase md:mt-10">
           Let&apos;s build
           <br />
           something<span className="text-accent">.</span>
         </h2>
       </Reveal>
 
-      <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-8">
+      <div className="mt-8 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
         <Reveal delay={120} className="md:col-span-7">
           {sent ? (
             <div
@@ -205,7 +205,7 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                     Something went wrong? Email me directly at{" "}
                     <a
                       href={`mailto:${FALLBACK_EMAIL}`}
-                      className="font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 transition-colors duration-200 hover:bg-accent"
+                      className="break-words font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 transition-colors duration-200 hover:bg-accent"
                     >
                       {FALLBACK_EMAIL}
                     </a>
@@ -215,8 +215,8 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-8">
-              <div className="grid gap-8 sm:grid-cols-2">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-6 md:gap-8">
+              <div className="grid gap-6 sm:grid-cols-2 md:gap-8">
                 <Field label="Name" error={errors.name?.message} id="name">
                   <input
                     id="name"
@@ -256,7 +256,13 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                 />
               </Field>
               <div className="space-y-3">
-                <Action type="submit" size="lg" disabled={isBusy} aria-busy={isBusy}>
+                <Action
+                  type="submit"
+                  size="lg"
+                  disabled={isBusy}
+                  aria-busy={isBusy}
+                  className="w-full sm:w-auto"
+                >
                   {isBusy ? (
                     <>
                       <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -271,7 +277,7 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                     {submitError} You can also email me directly at{" "}
                     <a
                       href={`mailto:${FALLBACK_EMAIL}`}
-                      className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-200 hover:bg-accent"
+                      className="break-words font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-200 hover:bg-accent"
                     >
                       {FALLBACK_EMAIL}
                     </a>
@@ -285,7 +291,7 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
 
         <Reveal delay={200} className="md:col-span-4 md:col-start-9">
           <p className="type-label text-muted-foreground">Direct</p>
-          <ul className="mt-4">
+          <ul className="mt-3 md:mt-4">
             {socials.map((s) => (
               <li key={s.label} className="border-b border-border">
                 <TextLink
@@ -293,18 +299,20 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                   href={s.href}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="flex w-full items-center justify-between py-4"
+                  className="flex w-full items-center justify-between gap-4 py-3 md:py-4"
                 >
-                  <span className="flex flex-col">
-                    <span className="text-lg font-medium tracking-tight">{s.label}</span>
-                    <span className="type-meta text-muted-foreground">{s.handle}</span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-base font-medium tracking-tight md:text-lg">
+                      {s.label}
+                    </span>
+                    <span className="type-meta break-all text-muted-foreground">{s.handle}</span>
                   </span>
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </TextLink>
               </li>
             ))}
           </ul>
-          <Text variant="small" className="mt-6">
+          <Text variant="small" className="mt-5 md:mt-6">
             Usually replies within a day. Open to freelance, full-time and interesting
             collaborations.
           </Text>

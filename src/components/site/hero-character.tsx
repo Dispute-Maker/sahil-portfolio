@@ -376,7 +376,7 @@ export function HeroCharacter({ className }: { className?: string }) {
     <div
       ref={stageRef}
       className={cn(
-        "reveal-soft relative mx-auto flex w-full max-w-[21rem] items-center justify-center select-none sm:max-w-[24rem] md:mx-0 md:max-w-[29rem] lg:max-w-[33rem] xl:max-w-[36rem]",
+        "reveal-soft relative mx-auto flex w-full max-w-[16.5rem] items-center justify-center select-none sm:max-w-[20rem] md:mx-0 md:max-w-[29rem] lg:max-w-[33rem] xl:max-w-[36rem]",
         className,
       )}
       style={{ animationDelay: "360ms" }}
@@ -411,7 +411,7 @@ export function HeroCharacter({ className }: { className?: string }) {
             height={857}
             decoding="async"
             fetchPriority="high"
-            className="hero-character-mask pointer-events-none mx-auto block h-auto max-h-[52svh] w-full object-contain sm:max-h-[56svh] md:max-h-[clamp(24rem,68svh,39rem)]"
+            className="hero-character-mask pointer-events-none mx-auto block h-auto max-h-[38svh] w-full object-contain sm:max-h-[44svh] md:max-h-[clamp(24rem,68svh,39rem)]"
           />
           <img
             src={heroCharacterWink}

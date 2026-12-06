@@ -11,8 +11,17 @@ export function Navigation() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    if (open) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
 
@@ -20,25 +29,26 @@ export function Navigation() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-all duration-500",
-        scrolled
-          ? "border-border bg-background/85 backdrop-blur-sm"
+        scrolled || open
+          ? "border-border bg-background/92 backdrop-blur-sm md:bg-background/85"
           : "border-transparent bg-transparent",
       )}
     >
       <Container
         className={cn(
           "flex items-center justify-between transition-all duration-500",
-          scrolled ? "h-14 md:h-16" : "h-18 md:h-24",
+          scrolled ? "h-14 md:h-16" : "h-16 md:h-24",
         )}
       >
         <a
           href="#top"
-          className="group flex h-10 w-20 origin-left items-center text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:w-24"
+          onClick={() => setOpen(false)}
+          className="group flex h-11 w-20 origin-left items-center text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:h-10 md:w-24"
           aria-label="Sahil Barve — home"
         >
           <span
             className={cn(
-              "relative inline-flex origin-left items-baseline font-display text-[1.75rem] leading-none font-semibold motion-safe:transition-[transform,font-size] motion-safe:duration-500 motion-safe:ease-out md:text-[2rem]",
+              "relative inline-flex origin-left items-baseline font-display text-[1.625rem] leading-none font-semibold motion-safe:transition-[transform,font-size] motion-safe:duration-500 motion-safe:ease-out md:text-[2rem]",
               scrolled && "text-xl md:text-[1.375rem]",
             )}
           >
@@ -74,7 +84,7 @@ export function Navigation() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex size-10 items-center justify-center -mr-2 text-foreground transition-colors hover:text-muted-foreground md:hidden"
+          className="-mr-2 inline-flex size-11 items-center justify-center text-foreground transition-colors hover:text-muted-foreground md:hidden"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -83,28 +93,34 @@ export function Navigation() {
       {/* Mobile menu */}
       <div
         id="mobile-menu"
+        aria-hidden={!open}
         className={cn(
-          "overflow-hidden border-t border-border bg-background transition-[max-height,opacity] duration-500 ease-out md:hidden",
-          open ? "max-h-[70vh] opacity-100" : "max-h-0 border-t-0 opacity-0",
+          "overflow-hidden border-t border-border bg-background transition-[max-height,opacity,visibility] duration-300 ease-out md:hidden",
+          open
+            ? "visible max-h-[75vh] opacity-100"
+            : "pointer-events-none invisible max-h-0 border-t-0 opacity-0",
         )}
       >
-        <Container className="flex flex-col py-4">
+        <Container className="flex flex-col py-3 pb-5">
           {navLinks.map((link, i) => (
             <a
               key={link.href}
               href={link.href}
+              tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
-              style={{ transitionDelay: open ? `${80 + i * 50}ms` : "0ms" }}
+              style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}
               className={cn(
-                "border-b border-border py-4 text-2xl font-medium tracking-tight text-foreground transition-all duration-500",
+                "border-b border-border py-3.5 text-xl font-medium tracking-tight text-foreground transition-all duration-300",
                 open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
               )}
             >
               {link.label}
             </a>
           ))}
-          <Action asChild className="mt-6 w-full" onClick={() => setOpen(false)}>
-            <a href="#contact">Let&apos;s talk</a>
+          <Action asChild className="mt-5 w-full" onClick={() => setOpen(false)}>
+            <a href="#contact" tabIndex={open ? 0 : -1}>
+              Let&apos;s talk
+            </a>
           </Action>
         </Container>
       </div>
