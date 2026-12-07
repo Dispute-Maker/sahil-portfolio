@@ -7,11 +7,31 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { createServerFn } from "@tanstack/react-start";
+import { getRequestUrl } from "@tanstack/react-start/server";
+import type { ReactNode } from "react";
 import type { ErrorComponentProps } from "@tanstack/react-router";
+import { socials } from "@/data/content";
+import { site } from "@/data/site";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+
+const getSiteOrigin = createServerFn({ method: "GET" }).handler(() => {
+  const configured = process.env["SITE_URL"]?.trim() || process.env["RENDER_EXTERNAL_URL"]?.trim();
+  if (configured) {
+    try {
+      return new URL(configured).origin;
+    } catch {
+      // Fall back to incoming request origin if configured value is invalid.
+    }
+  }
+
+  try {
+    return getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin;
+  } catch {
+    return "";
+  }
+});
 
 function NotFoundComponent() {
   return (
@@ -38,9 +58,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -74,41 +91,79 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sahil Barve — Full-Stack Developer" },
-      {
-        name: "description",
-        content:
-          "Portfolio of Sahil Barve, a full-stack developer building fast, considered products for the web.",
-      },
-      { name: "author", content: "Sahil Barve" },
-      { property: "og:title", content: "Sahil Barve — Full-Stack Developer" },
-      {
-        property: "og:description",
-        content:
-          "Portfolio of Sahil Barve, a full-stack developer building fast, considered products for the web.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
-    ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-    ],
+  loader: async () => ({
+    siteOrigin: await getSiteOrigin(),
   }),
+  head: ({ loaderData }) => {
+    const origin = loaderData?.siteOrigin || "";
+    const canonicalUrl = origin ? `${origin}/` : undefined;
+    const ogImageUrl = origin ? `${origin}${site.ogImagePath}` : site.ogImagePath;
+    const sameAs = socials.filter((s) => s.href.startsWith("http")).map((s) => s.href);
+
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: site.name,
+      jobTitle: site.role,
+      description: site.description,
+      ...(canonicalUrl ? { url: canonicalUrl } : {}),
+      image: ogImageUrl,
+      sameAs,
+    };
+
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: site.title },
+        { name: "description", content: site.description },
+        { name: "keywords", content: site.keywords },
+        { name: "author", content: site.name },
+        { name: "robots", content: "index, follow" },
+        { name: "theme-color", content: site.themeColor },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: site.name },
+        { property: "og:title", content: site.title },
+        { property: "og:description", content: site.description },
+        ...(canonicalUrl ? [{ property: "og:url", content: canonicalUrl }] : []),
+        { property: "og:image", content: ogImageUrl },
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: `${site.title} portfolio preview` },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: site.title },
+        { name: "twitter:description", content: site.description },
+        { name: "twitter:image", content: ogImageUrl },
+        { name: "twitter:image:alt", content: `${site.title} portfolio preview` },
+      ],
+      links: [
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        },
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+        { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+        { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+        { rel: "manifest", href: "/site.webmanifest" },
+        ...(canonicalUrl ? [{ rel: "canonical", href: canonicalUrl }] : []),
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(structuredData),
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
