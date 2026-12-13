@@ -25,7 +25,7 @@ export function About() {
           <Reveal delay={180}>
             <Text className="mt-3.5 max-w-xl text-muted-foreground md:mt-5">
               I spend most of my time building projects, exploring backend development with Node.js,
-              working with databases, and experimenting with AI-powered tools and automation like
+              working with databases, and experimenting with AI-powered tools and automation with
               n8n.
             </Text>
           </Reveal>
