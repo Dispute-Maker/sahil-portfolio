@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { Action, Container, LabelTag, Text } from "@/components/primitives";
+import { Action, Container, LabelTag } from "@/components/primitives";
 import { site } from "@/data/site";
 import { HeroCharacter } from "./hero-character";
 
@@ -33,14 +33,6 @@ export function Hero() {
                 <span aria-hidden className="h-px w-8 bg-foreground sm:w-10 md:w-16" />
                 <p className="type-label text-foreground md:text-xs">{site.role}</p>
               </div>
-
-              <Text
-                variant="body"
-                className="reveal mt-5 max-w-lg text-muted-foreground sm:mt-6 md:mt-10"
-                style={{ animationDelay: "460ms" }}
-              >
-                Turning curiosity into code.
-              </Text>
             </div>
 
             <div
