@@ -318,7 +318,7 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
               </li>
             ))}
           </ul>
-          <Text variant="small" className="mt-3 max-md:text-xs md:mt-6">
+          <Text variant="small" className="hidden md:mt-6 md:block">
             Usually replies within a day. Open to freelance, full-time and interesting
             collaborations.
           </Text>

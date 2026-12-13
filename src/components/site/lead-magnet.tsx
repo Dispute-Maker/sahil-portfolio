@@ -1,4 +1,4 @@
-import { ArrowRight, FileText } from "lucide-react";
+import { FileText, MessagesSquare } from "lucide-react";
 import { Action, Reveal, Section, SectionHeading, Text } from "@/components/primitives";
 
 export function LeadMagnet() {
@@ -19,35 +19,35 @@ export function LeadMagnet() {
             <Reveal delay={160}>
               <Text className="mt-4 max-w-lg text-muted-foreground md:mt-6">
                 Whether it&apos;s about a project, an idea, or something completely unrelated to
-                code, I&apos;m happy to have a conversation. Feel free to reach out whenever.
+                code, I&apos;m happy to have a conversation. Feel free to reach out.
               </Text>
             </Reveal>
           </div>
 
           <Reveal
             delay={240}
-            className="flex flex-col gap-2.5 sm:flex-row md:col-span-4 md:flex-col md:items-end md:justify-end md:gap-3"
+            className="flex flex-row gap-2.5 md:col-span-4 md:flex-col md:items-end md:justify-end md:gap-3"
           >
             <Action
               asChild
               size="lg"
               variant="accent"
-              className="group h-11 w-full sm:h-13 sm:flex-1 md:w-auto md:flex-initial"
+              className="h-11 min-w-0 flex-1 max-sm:px-2.5 max-sm:text-[0.6875rem] max-sm:tracking-[0.1em] sm:h-13 md:w-auto md:flex-initial"
             >
               <a href="#contact">
-                Contact me
-                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <MessagesSquare className="size-4 shrink-0" />
+                Contact
               </a>
             </Action>
             <Action
               asChild
               size="lg"
               variant="outline"
-              className="h-11 w-full sm:h-13 sm:flex-1 md:w-auto md:flex-initial"
+              className="h-11 min-w-0 flex-1 max-sm:px-2.5 max-sm:text-[0.6875rem] max-sm:tracking-[0.1em] sm:h-13 md:w-auto md:flex-initial"
             >
               <a href="/resume.pdf" target="_blank" rel="noreferrer">
-                <FileText className="size-4" />
-                View resume
+                <FileText className="size-4 shrink-0" />
+                Resume
               </a>
             </Action>
           </Reveal>

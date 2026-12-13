@@ -7,24 +7,25 @@ import { site } from "@/data/site";
 export function Footer() {
   return (
     <footer className="border-t border-foreground">
-      <Container className="grid grid-cols-2 gap-x-6 gap-y-8 py-9 md:grid-cols-12 md:gap-8 md:py-16">
-        <div className="col-span-2 flex items-start justify-between gap-4 md:col-span-5 md:block">
-          <div>
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-8 py-6 md:grid-cols-12 md:gap-8 md:py-16">
+        <div className="col-span-2 flex items-center justify-between gap-4 md:col-span-5 md:block">
+          <div className="min-w-0">
             <a
               href="#top"
-              className="text-2xl font-semibold tracking-tight"
+              className="hidden text-2xl font-semibold tracking-tight md:inline-block"
               aria-label="Back to top"
             >
               SB<span className="text-accent">.</span>
             </a>
-            <p className="type-small mt-3 max-w-xs text-muted-foreground md:mt-4">
-              {site.name} — {site.role}. Designed and built with care, code and coffee.
+            <p className="type-small max-w-xs text-muted-foreground md:mt-4">
+              Thanks for visiting. It was nice having you here.
+              <span className="mt-1 block">— {site.name}</span>
             </p>
           </div>
           <a
             href="#top"
             aria-label="Back to top"
-            className="flex size-11 shrink-0 items-center justify-center border border-border transition-colors hover:border-foreground hover:bg-accent md:hidden"
+            className="flex size-10 shrink-0 items-center justify-center border border-border transition-colors hover:border-foreground hover:bg-accent md:hidden"
           >
             <ArrowUp className="size-4" />
           </a>
