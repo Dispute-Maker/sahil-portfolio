@@ -19,7 +19,6 @@ export function Footer() {
             </a>
             <p className="type-small max-w-xs text-muted-foreground md:mt-4">
               Thanks for visiting. It was nice having you here.
-              <span className="mt-1 block">— {site.name}</span>
             </p>
           </div>
           <a
