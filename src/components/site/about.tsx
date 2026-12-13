@@ -37,7 +37,7 @@ export function About() {
           </Reveal>
         </div>
 
-        <div className="min-w-0 md:col-span-4 md:col-start-9">
+        <div className="hidden min-w-0 md:col-span-4 md:col-start-9 md:block">
           <div className="mb-2 flex items-center justify-between md:hidden">
             <span className="type-label text-muted-foreground">Journey</span>
             <SwipeHint visible={canScrollRight} onAdvance={scrollNext} compact />
