@@ -3,10 +3,10 @@ import {
   FigmaIcon,
   GitHubIcon,
   GitIcon,
-  LovableIcon,
   N8nIcon,
   NpmIcon,
   PostmanIcon,
+  VercelIcon,
   ViteIcon,
   VsCodeIcon,
   type ToolIconProps,
@@ -95,7 +95,7 @@ export const tools: { name: string; icon: ComponentType<ToolIconProps> }[] = [
   { name: "npm", icon: NpmIcon },
   { name: "Postman", icon: PostmanIcon },
   { name: "Figma", icon: FigmaIcon },
-  { name: "Lovable", icon: LovableIcon },
+  { name: "Vercel", icon: VercelIcon },
   { name: "n8n", icon: N8nIcon },
 ];
 

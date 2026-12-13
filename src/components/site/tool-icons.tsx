@@ -6,6 +6,7 @@ import {
   siN8n,
   siNpm,
   siPostman,
+  siVercel,
   siVite,
   type SimpleIcon,
 } from "simple-icons";
@@ -53,13 +54,8 @@ export function FigmaIcon(props: ToolIconProps) {
   return renderSimpleIcon(siFigma, props);
 }
 
-/** Lovable monochrome brand mark. */
-export function LovableIcon(props: ToolIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" role="img" {...props}>
-      <path d="M7.2 2C4.328 2 2 4.328 2 7.2v12.8c0 1.105.895 2 2 2h12.8c2.872 0 5.2-2.328 5.2-5.2s-2.328-5.2-5.2-5.2h-4.4V7.2C12.4 4.328 10.072 2 7.2 2Z" />
-    </svg>
-  );
+export function VercelIcon(props: ToolIconProps) {
+  return renderSimpleIcon(siVercel, props);
 }
 
 export function N8nIcon(props: ToolIconProps) {

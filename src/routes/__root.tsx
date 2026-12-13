@@ -22,7 +22,16 @@ function normalizeOrigin(rawUrl: string | undefined): string | null {
 
   const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
   try {
-    return new URL(withProtocol).origin;
+    const parsed = new URL(withProtocol);
+    if (
+      parsed.hostname === "localhost" ||
+      parsed.hostname === "127.0.0.1" ||
+      parsed.hostname === "0.0.0.0" ||
+      parsed.hostname === "::1"
+    ) {
+      return null;
+    }
+    return parsed.origin;
   } catch {
     return null;
   }
@@ -34,7 +43,9 @@ const getSiteOrigin = createServerFn({ method: "GET" }).handler(() => {
   if (configured) return configured;
 
   try {
-    const requestOrigin = getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin;
+    const requestOrigin = normalizeOrigin(
+      getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin,
+    );
     if (requestOrigin) return requestOrigin;
   } catch {
     // Fall through to platform URL fallback if request headers are unavailable.
@@ -134,10 +145,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "description", content: site.description },
         { name: "keywords", content: site.keywords },
         { name: "author", content: site.name },
+        { name: "application-name", content: site.siteName },
+        { name: "apple-mobile-web-app-title", content: site.name },
         { name: "robots", content: "index, follow" },
         { name: "theme-color", content: site.themeColor },
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: site.name },
+        { property: "og:site_name", content: site.siteName },
         { property: "og:title", content: site.title },
         { property: "og:description", content: site.description },
         ...(canonicalUrl ? [{ property: "og:url", content: canonicalUrl }] : []),
@@ -145,12 +158,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:image:type", content: "image/png" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: `${site.title} portfolio preview` },
+        { property: "og:image:alt", content: `${site.siteName} preview` },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: site.title },
         { name: "twitter:description", content: site.description },
         { name: "twitter:image", content: ogImageUrl },
-        { name: "twitter:image:alt", content: `${site.title} portfolio preview` },
+        { name: "twitter:image:alt", content: `${site.siteName} preview` },
       ],
       links: [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -163,7 +176,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
           href: appCss,
         },
-        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
         { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
         { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
         { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
