@@ -35,16 +35,16 @@ export function About() {
         </div>
 
         <div className="min-w-0 md:col-span-4 md:col-start-9">
-          <div className="mb-3 flex items-center justify-between md:hidden">
+          <div className="mb-2 flex items-center justify-between md:hidden">
             <span className="type-label text-muted-foreground">Journey</span>
-            <span className="type-meta inline-flex items-center gap-1.5 text-muted-foreground">
+            <span className="type-meta inline-flex items-center gap-1 text-muted-foreground">
               Swipe
-              <ArrowRight className="size-3.5" aria-hidden />
+              <ArrowRight className="size-3" aria-hidden />
             </span>
           </div>
 
           <ol
-            className="mobile-rail mobile-rail-md -mx-(--gutter) flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-1 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0"
+            className="mobile-rail mobile-rail-md -mx-(--gutter) flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-0.5 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0"
             aria-label="Journey"
           >
             {journey.map((item, i) => (
@@ -52,29 +52,33 @@ export function About() {
                 as="li"
                 key={item.step}
                 delay={i * 80}
-                className="group w-[76vw] max-w-[16.5rem] shrink-0 snap-start md:w-auto md:max-w-none"
+                className="group w-[68vw] max-w-[14.25rem] shrink-0 snap-start md:w-auto md:max-w-none"
               >
-                <div className="flex h-full flex-col justify-between gap-3 border border-border bg-surface/65 p-4 transition-colors group-hover:border-foreground md:h-auto md:flex-row md:items-baseline md:gap-4 md:border-0 md:border-b md:bg-transparent md:px-0 md:py-5">
+                <div className="flex h-full flex-col justify-between gap-1.5 border border-border bg-surface/65 px-3 py-2.5 transition-colors group-hover:border-foreground md:h-auto md:flex-row md:items-baseline md:gap-3 md:border-0 md:border-b md:bg-transparent md:px-0 md:py-3.5">
                   <div className="order-2 md:order-1">
-                    <p className="text-base font-medium tracking-tight uppercase md:text-xl">
+                    <p className="text-sm font-medium tracking-tight uppercase md:text-lg">
                       {item.step}
                     </p>
-                    <p className="type-small mt-1 text-muted-foreground">{item.note}</p>
+                    <p className="mt-0.5 text-xs leading-snug text-muted-foreground md:text-sm">
+                      {item.note}
+                    </p>
                   </div>
                   <div className="order-1 flex items-center justify-between md:order-2 md:block">
-                    <span className="type-meta text-muted-foreground">0{i + 1}</span>
+                    <span className="type-meta text-[0.65rem] text-muted-foreground md:text-[0.6875rem]">
+                      0{i + 1}
+                    </span>
                     {i === journey.length - 1 ? (
-                      <span aria-hidden className="size-2 bg-accent md:hidden" />
+                      <span aria-hidden className="size-1.5 bg-accent md:hidden" />
                     ) : null}
                   </div>
                 </div>
                 {i < journey.length - 1 ? (
-                  <div className="hidden justify-center py-1.5 md:flex" aria-hidden>
-                    <ArrowDown className="size-3.5 text-muted-foreground" />
+                  <div className="hidden justify-center py-1 md:flex" aria-hidden>
+                    <ArrowDown className="size-3 text-muted-foreground" />
                   </div>
                 ) : (
-                  <div className="hidden justify-center py-2.5 md:flex" aria-hidden>
-                    <span className="size-2 bg-accent" />
+                  <div className="hidden justify-center py-1.5 md:flex" aria-hidden>
+                    <span className="size-1.5 bg-accent" />
                   </div>
                 )}
               </Reveal>

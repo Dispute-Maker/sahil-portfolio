@@ -11,38 +11,40 @@ export function Hero() {
     >
       <Container className="relative z-10">
         <div className="grid items-center gap-6 sm:gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
-          <div className="md:col-span-6 lg:col-span-6">
-            <div className="reveal" style={{ animationDelay: "60ms" }}>
-              <LabelTag marker>Portfolio</LabelTag>
+          <div className="contents md:col-span-6 md:block lg:col-span-6">
+            <div className="order-1">
+              <div className="reveal" style={{ animationDelay: "60ms" }}>
+                <LabelTag marker>Portfolio</LabelTag>
+              </div>
+
+              <h1 className="type-display mt-4 sm:mt-5 md:mt-8">
+                <span className="reveal block" style={{ animationDelay: "140ms" }}>
+                  SAHIL
+                </span>
+                <span className="reveal block" style={{ animationDelay: "240ms" }}>
+                  BARVE<span className="accent-pulse inline-block text-accent">.</span>
+                </span>
+              </h1>
+
+              <div
+                className="reveal mt-4 flex items-center gap-3 sm:mt-5 sm:gap-4 md:mt-8"
+                style={{ animationDelay: "360ms" }}
+              >
+                <span aria-hidden className="h-px w-8 bg-foreground sm:w-10 md:w-16" />
+                <p className="type-label text-foreground md:text-xs">{site.role}</p>
+              </div>
+
+              <Text
+                variant="body"
+                className="reveal mt-5 max-w-lg text-muted-foreground sm:mt-6 md:mt-10"
+                style={{ animationDelay: "460ms" }}
+              >
+                Turning curiosity into code.
+              </Text>
             </div>
 
-            <h1 className="type-display mt-4 sm:mt-5 md:mt-8">
-              <span className="reveal block" style={{ animationDelay: "140ms" }}>
-                SAHIL
-              </span>
-              <span className="reveal block" style={{ animationDelay: "240ms" }}>
-                BARVE<span className="accent-pulse inline-block text-accent">.</span>
-              </span>
-            </h1>
-
             <div
-              className="reveal mt-4 flex items-center gap-3 sm:mt-5 sm:gap-4 md:mt-8"
-              style={{ animationDelay: "360ms" }}
-            >
-              <span aria-hidden className="h-px w-8 bg-foreground sm:w-10 md:w-16" />
-              <p className="type-label text-foreground md:text-xs">{site.role}</p>
-            </div>
-
-            <Text
-              variant="body"
-              className="reveal mt-5 max-w-lg text-muted-foreground sm:mt-6 md:mt-10"
-              style={{ animationDelay: "460ms" }}
-            >
-              Turning curiosity into code.
-            </Text>
-
-            <div
-              className="reveal mt-6 flex flex-row flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3 md:mt-14"
+              className="reveal order-3 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3 md:order-none md:mt-14"
               style={{ animationDelay: "560ms" }}
             >
               <Action
@@ -66,7 +68,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center md:col-span-6 md:justify-end lg:col-span-6">
+          <div className="order-2 flex items-center justify-center md:order-none md:col-span-6 md:justify-end lg:col-span-6">
             <HeroCharacter />
           </div>
         </div>

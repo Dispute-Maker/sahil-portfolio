@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Action, Container } from "@/components/primitives";
 import { navLinks } from "@/data/navigation";
 import { useScrolled } from "@/hooks/use-scrolled";
@@ -101,27 +101,46 @@ export function Navigation() {
             : "pointer-events-none invisible max-h-0 border-t-0 opacity-0",
         )}
       >
-        <Container className="flex flex-col py-3 pb-5">
-          {navLinks.map((link, i) => (
-            <a
-              key={link.href}
-              href={link.href}
-              tabIndex={open ? 0 : -1}
-              onClick={() => setOpen(false)}
-              style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}
+        <Container className="py-3">
+          <div className="grid grid-cols-2 border-t border-l border-border">
+            {navLinks.map((link, i) => (
+              <a
+                key={link.href}
+                href={link.href}
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+                style={{ transitionDelay: open ? `${40 + i * 35}ms` : "0ms" }}
+                className={cn(
+                  "group flex min-h-12 items-center justify-between gap-2 border-r border-b border-border px-3.5 py-2.5 text-foreground transition-all duration-300 hover:bg-surface active:bg-surface",
+                  open ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0",
+                )}
+              >
+                <span className="text-sm font-medium tracking-tight">{link.label}</span>
+                <ArrowUpRight
+                  className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+                  aria-hidden
+                />
+              </a>
+            ))}
+            <div
+              style={{ transitionDelay: open ? `${40 + navLinks.length * 35}ms` : "0ms" }}
               className={cn(
-                "border-b border-border py-3.5 text-xl font-medium tracking-tight text-foreground transition-all duration-300",
-                open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+                "flex min-h-12 items-center border-r border-b border-border p-1.5 transition-all duration-300",
+                open ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0",
               )}
             >
-              {link.label}
-            </a>
-          ))}
-          <Action asChild className="mt-5 w-full" onClick={() => setOpen(false)}>
-            <a href="#contact" tabIndex={open ? 0 : -1}>
-              Let&apos;s talk
-            </a>
-          </Action>
+              <Action
+                asChild
+                size="sm"
+                className="h-full min-h-9 w-full justify-center px-3 text-[0.6875rem]"
+                onClick={() => setOpen(false)}
+              >
+                <a href="#contact" tabIndex={open ? 0 : -1}>
+                  Let&apos;s talk
+                </a>
+              </Action>
+            </div>
+          </div>
         </Container>
       </div>
     </header>
