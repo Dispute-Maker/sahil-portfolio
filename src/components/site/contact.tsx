@@ -16,6 +16,7 @@ import {
 export type { ContactFormValues };
 
 const FALLBACK_EMAIL = "officialdispute@gmail.com";
+const LINKEDIN_URL = "https://www.linkedin.com/in/sahilbarve/";
 
 interface ContactApiResponse {
   ok?: boolean;
@@ -200,14 +201,16 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                     </p>
                   </div>
 
-                  {/* Direct email fallback */}
+                  {/* Direct LinkedIn fallback */}
                   <p className="type-small relative mt-4 border-t-2 border-dashed border-foreground/25 pt-3 text-muted-foreground sm:mt-5 sm:pt-4">
-                    Something went wrong? Email me directly at{" "}
+                    Something went wrong? Message me directly on{" "}
                     <a
-                      href={`mailto:${FALLBACK_EMAIL}`}
-                      className="break-words font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 transition-colors duration-200 hover:bg-accent"
+                      href={LINKEDIN_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 transition-colors duration-200 hover:bg-accent"
                     >
-                      {FALLBACK_EMAIL}
+                      LinkedIn
                     </a>
                     .
                   </p>
