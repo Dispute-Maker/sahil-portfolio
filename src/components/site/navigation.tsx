@@ -30,7 +30,7 @@ export function Navigation() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-all duration-500",
         scrolled || open
-          ? "border-border bg-background/92 backdrop-blur-sm md:bg-background/85"
+          ? "border-border/80 bg-background/75 backdrop-blur-md md:bg-background/72"
           : "border-transparent bg-transparent",
       )}
     >
@@ -95,7 +95,7 @@ export function Navigation() {
         id="mobile-menu"
         aria-hidden={!open}
         className={cn(
-          "overflow-hidden border-t border-border bg-background transition-[max-height,opacity,visibility] duration-300 ease-out md:hidden",
+          "overflow-hidden border-t border-border/80 bg-transparent transition-[max-height,opacity,visibility] duration-300 ease-out md:hidden",
           open
             ? "visible max-h-[75vh] opacity-100"
             : "pointer-events-none invisible max-h-0 border-t-0 opacity-0",

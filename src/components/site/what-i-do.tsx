@@ -1,19 +1,23 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal, Section, SectionHeading } from "@/components/primitives";
 import { focusAreas } from "@/data/content";
+import { useSwipeRail } from "@/hooks/use-swipe-rail";
+import { SwipeHint } from "./swipe-hint";
 
 export function WhatIDo() {
+  const { railRef, canScrollRight, scrollNext } = useSwipeRail<HTMLUListElement>();
+
   return (
     <Section id="what-i-do" divided className="scroll-mt-16">
       <div className="flex items-center justify-between gap-4">
         <SectionHeading animated index="02" title="What I do" />
-        <span className="type-meta inline-flex items-center gap-1.5 text-muted-foreground md:hidden">
-          Swipe
-          <ArrowRight className="size-3.5" aria-hidden />
-        </span>
+        <SwipeHint visible={canScrollRight} onAdvance={scrollNext} className="md:hidden" />
       </div>
 
-      <ul className="mobile-rail mobile-rail-md -mx-(--gutter) mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-1 md:mx-0 md:mt-14 md:block md:overflow-visible md:border-t md:border-border md:px-0 md:pb-0">
+      <ul
+        ref={railRef}
+        className="mobile-rail mobile-rail-md -mx-(--gutter) mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-1 md:mx-0 md:mt-14 md:block md:overflow-visible md:border-t md:border-border md:px-0 md:pb-0"
+      >
         {focusAreas.map((area, i) => (
           <Reveal
             as="li"

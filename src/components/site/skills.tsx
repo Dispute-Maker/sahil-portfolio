@@ -1,19 +1,22 @@
-import { ArrowRight } from "lucide-react";
 import { Reveal, Section, SectionHeading } from "@/components/primitives";
 import { skillGroups } from "@/data/content";
+import { useSwipeRail } from "@/hooks/use-swipe-rail";
+import { SwipeHint } from "./swipe-hint";
 
 export function Skills() {
+  const { railRef, canScrollRight, scrollNext } = useSwipeRail<HTMLDivElement>();
+
   return (
     <Section id="skills" divided className="scroll-mt-16">
       <div className="flex items-center justify-between gap-4">
         <SectionHeading animated index="04" title="Skills" />
-        <span className="type-meta inline-flex items-center gap-1.5 text-muted-foreground lg:hidden">
-          Swipe
-          <ArrowRight className="size-3.5" aria-hidden />
-        </span>
+        <SwipeHint visible={canScrollRight} onAdvance={scrollNext} className="lg:hidden" />
       </div>
 
-      <div className="mobile-rail mobile-rail-lg -mx-(--gutter) mt-6 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-1 md:mt-10 md:gap-4 lg:mx-0 lg:mt-14 lg:grid lg:grid-cols-5 lg:gap-x-6 lg:gap-y-12 lg:overflow-visible lg:px-0 lg:pb-0 xl:gap-x-8">
+      <div
+        ref={railRef}
+        className="mobile-rail mobile-rail-lg -mx-(--gutter) mt-6 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-1 md:mt-10 md:gap-4 lg:mx-0 lg:mt-14 lg:grid lg:grid-cols-5 lg:gap-x-6 lg:gap-y-12 lg:overflow-visible lg:px-0 lg:pb-0 xl:gap-x-8"
+      >
         {skillGroups.map((group, gi) => (
           <Reveal
             key={group.group}

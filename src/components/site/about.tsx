@@ -1,8 +1,11 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { Reveal, Section, SectionHeading, Text } from "@/components/primitives";
 import { journey } from "@/data/content";
+import { useSwipeRail } from "@/hooks/use-swipe-rail";
+import { SwipeHint } from "./swipe-hint";
 
 export function About() {
+  const { railRef, canScrollRight, scrollNext } = useSwipeRail<HTMLOListElement>();
   return (
     <Section id="about" divided className="scroll-mt-16">
       <SectionHeading animated index="01" title="About" />
@@ -16,20 +19,20 @@ export function About() {
           </Reveal>
           <Reveal delay={100}>
             <Text className="mt-5 max-w-xl text-muted-foreground md:mt-8">
-              I&apos;m an MCA student who learns best by getting things to work — and figuring out
-              why they don&apos;t.
+              I&apos;m an MCA student.
             </Text>
           </Reveal>
           <Reveal delay={180}>
             <Text className="mt-3.5 max-w-xl text-muted-foreground md:mt-5">
               I spend most of my time building projects, exploring backend development with Node.js,
-              working with databases, and experimenting with AI-powered tools and automation.
+              working with databases, and experimenting with AI-powered tools and automation like
+              n8n.
             </Text>
           </Reveal>
           <Reveal delay={260}>
             <Text className="mt-3.5 max-w-xl text-muted-foreground md:mt-5">
-              I don&apos;t have everything figured out yet. I&apos;m here to keep learning, build
-              things I&apos;m proud of, and turn what I learn into something real.
+              I don&apos;t have everything figured out yet, but I&apos;m here to keep learning and
+              improving.
             </Text>
           </Reveal>
         </div>
@@ -37,13 +40,11 @@ export function About() {
         <div className="min-w-0 md:col-span-4 md:col-start-9">
           <div className="mb-2 flex items-center justify-between md:hidden">
             <span className="type-label text-muted-foreground">Journey</span>
-            <span className="type-meta inline-flex items-center gap-1 text-muted-foreground">
-              Swipe
-              <ArrowRight className="size-3" aria-hidden />
-            </span>
+            <SwipeHint visible={canScrollRight} onAdvance={scrollNext} compact />
           </div>
 
           <ol
+            ref={railRef}
             className="mobile-rail mobile-rail-md -mx-(--gutter) flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-0.5 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0"
             aria-label="Journey"
           >

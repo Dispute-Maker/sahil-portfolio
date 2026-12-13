@@ -30,7 +30,7 @@ export function Footer() {
           </a>
         </div>
 
-        <nav aria-label="Footer" className="col-span-1 md:col-span-3">
+        <nav aria-label="Footer" className="hidden md:col-span-3 md:block">
           <p className="type-label text-muted-foreground">Sitemap</p>
           <ul className="mt-3 space-y-1.5 md:mt-4 md:space-y-2">
             {navLinks.map((l) => (
@@ -47,7 +47,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="col-span-1 md:col-span-3">
+        <div className="hidden md:col-span-3 md:block">
           <p className="type-label text-muted-foreground">Elsewhere</p>
           <ul className="mt-3 space-y-1.5 md:mt-4 md:space-y-2">
             {socials.map((s) => (

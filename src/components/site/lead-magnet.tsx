@@ -18,9 +18,8 @@ export function LeadMagnet() {
             </Reveal>
             <Reveal delay={160}>
               <Text className="mt-4 max-w-lg text-muted-foreground md:mt-6">
-                Curiosity drives me, but building is what moves me forward. I keep learning, take on
-                new challenges, and turn ideas into real projects — always looking for what&apos;s
-                next.
+                Whether it&apos;s about a project, an idea, or something completely unrelated to
+                code, I&apos;m happy to have a conversation. Feel free to reach out whenever.
               </Text>
             </Reveal>
           </div>

@@ -1,19 +1,22 @@
-import { ArrowRight } from "lucide-react";
 import { Reveal, Section, SectionHeading } from "@/components/primitives";
 import { tools } from "@/data/content";
+import { useSwipeRail } from "@/hooks/use-swipe-rail";
+import { SwipeHint } from "./swipe-hint";
 
 export function Tools() {
+  const { railRef, canScrollRight, scrollNext } = useSwipeRail<HTMLDivElement>();
+
   return (
     <Section id="tools" divided className="scroll-mt-16">
       <div className="flex items-center justify-between gap-4">
         <SectionHeading animated index="05" title="Tools & technologies" />
-        <span className="type-meta inline-flex items-center gap-1.5 text-muted-foreground md:hidden">
-          Swipe
-          <ArrowRight className="size-3.5" aria-hidden />
-        </span>
+        <SwipeHint visible={canScrollRight} onAdvance={scrollNext} className="md:hidden" />
       </div>
 
-      <div className="mobile-rail mobile-rail-md -mx-(--gutter) mt-6 overflow-x-auto px-(--gutter) pb-1 md:mx-0 md:mt-14 md:overflow-visible md:px-0 md:pb-0">
+      <div
+        ref={railRef}
+        className="mobile-rail mobile-rail-md -mx-(--gutter) mt-6 overflow-x-auto px-(--gutter) pb-1 md:mx-0 md:mt-14 md:overflow-visible md:px-0 md:pb-0"
+      >
         <ul className="grid w-max auto-cols-[8.5rem] grid-flow-col grid-rows-2 border-t border-l border-border sm:auto-cols-[9.5rem] md:w-auto md:grid-flow-row md:grid-cols-5 md:grid-rows-none">
           {tools.map((tool, i) => (
             <Reveal

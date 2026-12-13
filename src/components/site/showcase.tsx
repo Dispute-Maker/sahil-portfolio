@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { Container, Reveal, SectionHeading, TextLink } from "@/components/primitives";
 import { projects, type Project } from "@/data/projects";
+import { useSwipeRail } from "@/hooks/use-swipe-rail";
 import { cn } from "@/lib/utils";
+import { SwipeHint } from "./swipe-hint";
 
 const total = String(projects.length).padStart(2, "0");
 const pad = (n: number) => String(n + 1).padStart(2, "0");
@@ -11,6 +13,7 @@ export function Showcase() {
   const [active, setActive] = useState(0);
   const current = projects[active] ?? projects[0]!;
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
+  const { railRef, canScrollRight, scrollNext } = useSwipeRail<HTMLOListElement>();
 
   useEffect(() => {
     const els = stepRefs.current.filter(Boolean) as HTMLElement[];
@@ -35,10 +38,7 @@ export function Showcase() {
       <Container>
         <div className="flex items-center justify-between gap-4 md:flex-wrap md:items-end md:gap-6">
           <SectionHeading index="03" title="Selected work" />
-          <span className="type-meta inline-flex shrink-0 items-center gap-1.5 text-muted-foreground md:hidden">
-            Swipe
-            <ArrowRight className="size-3.5" aria-hidden />
-          </span>
+          <SwipeHint visible={canScrollRight} onAdvance={scrollNext} className="md:hidden" />
           <Reveal className="type-meta hidden text-muted-foreground md:block" delay={100}>
             {total} projects — 2024 → 2026
           </Reveal>
@@ -88,7 +88,10 @@ export function Showcase() {
           </div>
 
           {/* Steps */}
-          <ol className="mobile-rail mobile-rail-md -mx-(--gutter) flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-1 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0 lg:col-span-5">
+          <ol
+            ref={railRef}
+            className="mobile-rail mobile-rail-md -mx-(--gutter) flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-pl-(--gutter) px-(--gutter) pb-1 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0 lg:col-span-5"
+          >
             {projects.map((project, i) => (
               <li
                 key={project.slug}

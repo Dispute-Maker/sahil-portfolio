@@ -53,7 +53,7 @@ export interface ContactProps {
 }
 
 const fieldClass =
-  "type-body w-full border-0 border-b border-border bg-transparent px-0 py-3 text-foreground placeholder:text-muted-foreground/70 transition-[border-color,padding,color] duration-300 ease-out hover:border-muted-foreground focus:border-foreground focus:pl-2 motion-reduce:focus:pl-0 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-destructive";
+  "type-body w-full border-0 border-b border-border bg-transparent px-0 py-2 text-foreground placeholder:text-muted-foreground/70 transition-[border-color,padding,color] duration-300 ease-out hover:border-muted-foreground focus:border-foreground focus:pl-2 motion-reduce:focus:pl-0 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-destructive max-md:text-sm md:py-3";
 
 export function Contact({ onSubmitMessage }: ContactProps = {}) {
   const [sent, setSent] = useState(false);
@@ -104,18 +104,18 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
   };
 
   return (
-    <Section id="contact" divided className="scroll-mt-16">
+    <Section id="contact" divided className="scroll-mt-16 py-9 md:py-(--section-y)">
       <SectionHeading animated index="07" title="Contact" />
 
       <Reveal delay={80}>
-        <h2 className="type-display mt-6 uppercase md:mt-10">
+        <h2 className="type-display mt-4 uppercase max-md:text-[2.1rem] max-md:leading-[0.94] md:mt-10">
           Let&apos;s build
           <br />
           something<span className="text-accent">.</span>
         </h2>
       </Reveal>
 
-      <div className="mt-8 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
+      <div className="mt-5 grid gap-6 md:mt-16 md:grid-cols-12 md:gap-8">
         <Reveal delay={120} className="md:col-span-7">
           {sent ? (
             <div
@@ -161,20 +161,20 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                 </div>
 
                 {/* Main comic content area */}
-                <div className="relative px-5 py-6 sm:px-7 sm:py-7">
+                <div className="relative px-4 py-4 sm:px-7 sm:py-7">
                   {/* Subtle halftone dot corner wash */}
                   <div
                     aria-hidden="true"
                     className="comic-halftone-subtle pointer-events-none absolute right-0 bottom-0 h-28 w-44"
                   />
 
-                  <h3 className="relative text-2xl leading-[1.08] font-bold tracking-[-0.03em] text-foreground sm:text-[1.85rem]">
+                  <h3 className="relative text-xl leading-[1.08] font-bold tracking-[-0.03em] text-foreground sm:text-[1.85rem]">
                     Message sent successfully
                     <span className="ml-0.5 inline-block bg-accent px-1">!</span>
                   </h3>
 
                   {/* Comic speech-bubble callout */}
-                  <div className="relative mt-5 border-2 border-foreground bg-background px-4 py-3.5 shadow-[4px_4px_0_var(--color-foreground)] sm:px-5 sm:py-4">
+                  <div className="relative mt-3.5 border-2 border-foreground bg-background px-3.5 py-3 shadow-[4px_4px_0_var(--color-foreground)] sm:mt-5 sm:px-5 sm:py-4">
                     {/* Speech-bubble pointer tail */}
                     <svg
                       aria-hidden="true"
@@ -194,14 +194,14 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                       />
                     </svg>
 
-                    <p className="type-body relative font-medium text-foreground">
+                    <p className="type-body relative font-medium text-foreground max-md:text-sm">
                       Thanks for reaching out! I&apos;ve received your message and will get back to
                       you soon.
                     </p>
                   </div>
 
                   {/* Direct email fallback */}
-                  <p className="type-small relative mt-5 border-t-2 border-dashed border-foreground/25 pt-4 text-muted-foreground">
+                  <p className="type-small relative mt-4 border-t-2 border-dashed border-foreground/25 pt-3 text-muted-foreground sm:mt-5 sm:pt-4">
                     Something went wrong? Email me directly at{" "}
                     <a
                       href={`mailto:${FALLBACK_EMAIL}`}
@@ -215,8 +215,8 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-6 md:gap-8">
-              <div className="grid gap-6 sm:grid-cols-2 md:gap-8">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-3.5 md:gap-8">
+              <div className="grid gap-3.5 md:grid-cols-2 md:gap-8">
                 <Field label="Name" error={errors.name?.message} id="name">
                   <input
                     id="name"
@@ -251,17 +251,17 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                   disabled={isBusy}
                   aria-invalid={!!errors.message}
                   aria-describedby={errors.message ? "message-error" : undefined}
-                  className={cn(fieldClass, "resize-none")}
+                  className={cn(fieldClass, "resize-none max-md:h-20")}
                   {...register("message")}
                 />
               </Field>
-              <div className="space-y-3">
+              <div className="space-y-2.5 md:space-y-3">
                 <Action
                   type="submit"
                   size="lg"
                   disabled={isBusy}
                   aria-busy={isBusy}
-                  className="w-full sm:w-auto"
+                  className="w-full max-md:h-11 sm:w-auto"
                 >
                   {isBusy ? (
                     <>
@@ -289,9 +289,12 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
           )}
         </Reveal>
 
-        <Reveal delay={200} className="md:col-span-4 md:col-start-9">
+        <Reveal
+          delay={200}
+          className="max-md:border-t max-md:border-border/70 max-md:pt-5 md:col-span-4 md:col-start-9"
+        >
           <p className="type-label text-muted-foreground">Direct</p>
-          <ul className="mt-3 md:mt-4">
+          <ul className="mt-2 md:mt-4">
             {socials.map((s) => (
               <li key={s.label} className="border-b border-border">
                 <TextLink
@@ -299,20 +302,23 @@ export function Contact({ onSubmitMessage }: ContactProps = {}) {
                   href={s.href}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="flex w-full items-center justify-between gap-4 py-3 md:py-4"
+                  className="flex w-full items-center justify-between gap-3 py-2.5 md:gap-4 md:py-4"
                 >
                   <span className="flex min-w-0 flex-col">
-                    <span className="text-base font-medium tracking-tight md:text-lg">
-                      {s.label}
-                    </span>
+                    <span className="text-sm font-medium tracking-tight md:text-lg">{s.label}</span>
                     <span className="type-meta break-all text-muted-foreground">{s.handle}</span>
                   </span>
-                  <ArrowUpRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span
+                    aria-hidden
+                    className="flex size-8 shrink-0 items-center justify-center border border-border text-foreground transition-all duration-300 group-hover:border-foreground group-hover:bg-accent group-hover:text-accent-foreground group-focus-visible:border-foreground group-focus-visible:bg-accent group-focus-visible:text-accent-foreground group-active:border-foreground group-active:bg-accent group-active:text-accent-foreground md:size-9"
+                  >
+                    <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:rotate-45 group-focus-visible:rotate-45 group-active:rotate-45 md:size-4" />
+                  </span>
                 </TextLink>
               </li>
             ))}
           </ul>
-          <Text variant="small" className="mt-5 md:mt-6">
+          <Text variant="small" className="mt-3 max-md:text-xs md:mt-6">
             Usually replies within a day. Open to freelance, full-time and interesting
             collaborations.
           </Text>
@@ -342,7 +348,7 @@ function Field({
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="type-small mt-2 text-destructive">
+        <p id={`${id}-error`} role="alert" className="type-small mt-1.5 text-destructive md:mt-2">
           {error}
         </p>
       ) : null}
