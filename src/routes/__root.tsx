@@ -16,21 +16,36 @@ import { site } from "@/data/site";
 
 import appCss from "../styles.css?url";
 
-const getSiteOrigin = createServerFn({ method: "GET" }).handler(() => {
-  const configured = process.env["SITE_URL"]?.trim() || process.env["RENDER_EXTERNAL_URL"]?.trim();
-  if (configured) {
-    try {
-      return new URL(configured).origin;
-    } catch {
-      // Fall back to incoming request origin if configured value is invalid.
-    }
+function normalizeOrigin(rawUrl: string | undefined): string | null {
+  const trimmed = rawUrl?.trim();
+  if (!trimmed) return null;
+
+  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    return new URL(withProtocol).origin;
+  } catch {
+    return null;
   }
+}
+
+const getSiteOrigin = createServerFn({ method: "GET" }).handler(() => {
+  const configured =
+    normalizeOrigin(process.env["SITE_URL"]) || normalizeOrigin(process.env["RENDER_EXTERNAL_URL"]);
+  if (configured) return configured;
 
   try {
-    return getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin;
+    const requestOrigin = getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin;
+    if (requestOrigin) return requestOrigin;
   } catch {
-    return "";
+    // Fall through to platform URL fallback if request headers are unavailable.
   }
+
+  const vercelHost =
+    process.env["VERCEL_ENV"] === "production"
+      ? process.env["VERCEL_PROJECT_PRODUCTION_URL"] || process.env["VERCEL_URL"]
+      : process.env["VERCEL_URL"];
+
+  return normalizeOrigin(vercelHost) ?? "";
 });
 
 function NotFoundComponent() {

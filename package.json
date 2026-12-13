@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "vite dev",
     "build": "cross-env NODE_ENV=production vite build",
+    "build:vercel": "cross-env NODE_ENV=production NITRO_PRESET=vercel vite build",
+    "build:render": "cross-env NODE_ENV=production NITRO_PRESET=node-server vite build",
     "build:dev": "vite build --mode development",
     "start": "node scripts/start.mjs",
     "preview": "vite preview",
