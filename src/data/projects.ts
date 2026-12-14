@@ -1,8 +1,13 @@
+import mindscope from "@/assets/images/mindscope_tablet_showcase_1797267417258.jpg";
 import shareMarket from "@/assets/projects/share-market.jpg";
 import storefront from "@/assets/projects/storefront.jpg";
 import taskflow from "@/assets/projects/taskflow.jpg";
 import pulsechat from "@/assets/projects/pulsechat.jpg";
 import draftmind from "@/assets/projects/draftmind.jpg";
+
+// MindScope external links:
+const MINDSCOPE_GITHUB_URL = "https://github.com/Dispute-Maker/MindScope";
+const MINDSCOPE_LIVE_URL = "https://mindscope-6l99.onrender.com";
 
 export type Project = {
   slug: string;
@@ -13,11 +18,27 @@ export type Project = {
   stack: string[];
   image: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
+  imageBgClass?: string;
   github?: string;
   live?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "mindscope",
+    title: "MindScope",
+    category: "Full-Stack · AI Wellness",
+    year: "2026",
+    description:
+      "An interactive storybook mental wellness platform featuring guided slow breathing, an AI companion chat, and personalized self-reflection assessments. Built around a living hand-painted SVG world, with automated n8n workflows and adaptive cross-device performance.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "n8n", "Gemini API"],
+    image: mindscope,
+    imageAlt:
+      "MindScope interactive storybook mental wellness homepage displayed on a tablet, featuring Khushi and her puppy Sheru in a sunlit meadow",
+    github: MINDSCOPE_GITHUB_URL,
+    live: MINDSCOPE_LIVE_URL,
+  },
   {
     slug: "share-market",
     title: "Share Market",

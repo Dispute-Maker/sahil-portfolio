@@ -16,21 +16,48 @@ export function Showcase() {
   const { railRef, canScrollRight, scrollNext } = useSwipeRail<HTMLOListElement>();
 
   useEffect(() => {
-    const els = stepRefs.current.filter(Boolean) as HTMLElement[];
-    if (!els.length || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const i = Number((entry.target as HTMLElement).dataset["index"]);
-            setActive(i);
-          }
+    if (typeof window === "undefined") return;
+
+    let frame = 0;
+
+    const syncActive = () => {
+      frame = 0;
+      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+
+      const els = stepRefs.current;
+      if (!els.length) return;
+
+      const anchorY = window.innerHeight * 0.45;
+      let next = 0;
+
+      for (let i = 0; i < els.length; i++) {
+        const el = els[i];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          next = i;
+        } else {
+          break;
         }
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      }
+
+      setActive((prev) => (prev === next ? prev : next));
+    };
+
+    const scheduleSync = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(syncActive);
+    };
+
+    syncActive();
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+    };
   }, []);
 
   return (
@@ -56,14 +83,19 @@ export function Showcase() {
                     alt={p.imageAlt}
                     width={1200}
                     height={900}
-                    loading={i === 0 ? "eager" : "lazy"}
+                    loading={i <= 1 ? "eager" : "lazy"}
+                    decoding="async"
                     className={cn(
-                      "absolute inset-0 size-full object-cover transition-all duration-700 ease-out",
-                      i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0",
+                      "absolute inset-0 size-full transition-[opacity,transform] duration-350 ease-out will-change-[opacity,transform]",
+                      p.imageFit === "contain" ? "object-contain" : "object-cover",
+                      p.imageBgClass,
+                      i === active
+                        ? "z-10 scale-100 opacity-100"
+                        : "pointer-events-none z-0 scale-[1.02] opacity-0",
                     )}
                   />
                 ))}
-                <div className="absolute top-4 left-4 flex items-center gap-2 bg-background/90 px-3 py-1.5 backdrop-blur-sm">
+                <div className="absolute top-4 left-4 z-20 flex items-center gap-2 bg-background/90 px-3 py-1.5 backdrop-blur-sm">
                   <span className="type-meta tabular-nums">{pad(active)}</span>
                   <span className="type-meta text-muted-foreground">/ {total}</span>
                 </div>
@@ -138,7 +170,11 @@ function ProjectStep({
           width={1200}
           height={900}
           loading={index === 0 ? "eager" : "lazy"}
-          className="aspect-[4/3] size-full object-cover"
+          className={cn(
+            "aspect-[4/3] size-full",
+            project.imageFit === "contain" ? "object-contain" : "object-cover",
+            project.imageBgClass,
+          )}
         />
       </div>
 
