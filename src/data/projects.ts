@@ -1,4 +1,5 @@
 import mindscope from "@/assets/images/mindscope_tablet_showcase_1797267417258.jpg";
+import dentalCare from "@/assets/projects/dental-care.png";
 import shareMarket from "@/assets/projects/share-market.jpg";
 import storefront from "@/assets/projects/storefront.jpg";
 import taskflow from "@/assets/projects/taskflow.jpg";
@@ -38,6 +39,20 @@ export const projects: Project[] = [
       "MindScope interactive storybook mental wellness homepage displayed on a tablet, featuring Khushi and her puppy Sheru in a sunlit meadow",
     github: MINDSCOPE_GITHUB_URL,
     live: MINDSCOPE_LIVE_URL,
+  },
+  {
+    slug: "dental-care",
+    title: "Dental Care",
+    category: "Full-Stack · Healthcare",
+    year: "2026",
+    description:
+      "A modern dental clinic platform with interactive treatment selection, doctor profiles, and streamlined online appointment booking. Built with a resilient backend that syncs every patient inquiry across n8n webhooks and Google Sheets in real time.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Express", "n8n", "Google Sheets"],
+    image: dentalCare,
+    imageAlt:
+      "Dental Care clinic website for Dr. Aanya Mehta displayed on an iMac, showcasing treatment options, clinic details, and online appointment booking",
+    github: "https://github.com/Dispute-Maker/Dental-Care",
+    live: "https://dentalcaredraanya.vercel.app/",
   },
   {
     slug: "share-market",
