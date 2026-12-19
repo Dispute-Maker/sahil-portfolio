@@ -27,6 +27,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "everyday-philosophy",
+    title: "Everyday Philosophy",
+    category: "Full-Stack · Publishing",
+    year: "2026",
+    description:
+      "A quiet editorial publishing and community platform for everyday essays, reflections and thoughtful discussion. Built with persistent writer accounts, drafts, voting, bookmarks, nested comments and image uploads backed by MongoDB Atlas.",
+    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Vercel"],
+    image: everydayPhilosophy,
+    imageAlt:
+      "Everyday Philosophy editorial publishing platform displayed on a laptop, featuring the hero banner and recent reflections feed",
+    github: "https://github.com/Dispute-Maker/Everyday_Philosophy",
+    live: "https://everydayphilosophy.vercel.app/",
+  },
+  {
     slug: "mindscope",
     title: "MindScope",
     category: "Full-Stack · AI Wellness",
@@ -53,20 +67,6 @@ export const projects: Project[] = [
       "Dental Care clinic website for Dr. Aanya Mehta displayed on an iMac, showcasing treatment options, clinic details, and online appointment booking",
     github: "https://github.com/Dispute-Maker/Dental-Care",
     live: "https://dentalcaredraanya.vercel.app/",
-  },
-  {
-    slug: "everyday-philosophy",
-    title: "Everyday Philosophy",
-    category: "Full-Stack · Publishing",
-    year: "2026",
-    description:
-      "A quiet editorial publishing and community platform for everyday essays, reflections and thoughtful discussion. Built with persistent writer accounts, drafts, voting, bookmarks, nested comments and image uploads backed by MongoDB Atlas.",
-    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Vercel"],
-    image: everydayPhilosophy,
-    imageAlt:
-      "Everyday Philosophy editorial publishing platform displayed on a laptop, featuring the hero banner and recent reflections feed",
-    github: "https://github.com/Dispute-Maker/Everyday_Philosophy",
-    live: "https://everydayphilosophy.vercel.app/",
   },
   {
     slug: "storefront",
