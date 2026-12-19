@@ -1,6 +1,6 @@
 import mindscope from "@/assets/images/mindscope_tablet_showcase_1797267417258.jpg";
 import dentalCare from "@/assets/projects/dental-care.png";
-import shareMarket from "@/assets/projects/share-market.jpg";
+import everydayPhilosophy from "@/assets/projects/everyday-philosophy.png";
 import storefront from "@/assets/projects/storefront.jpg";
 import taskflow from "@/assets/projects/taskflow.jpg";
 import pulsechat from "@/assets/projects/pulsechat.jpg";
@@ -55,17 +55,18 @@ export const projects: Project[] = [
     live: "https://dentalcaredraanya.vercel.app/",
   },
   {
-    slug: "share-market",
-    title: "Share Market",
-    category: "Full-Stack · Fintech",
+    slug: "everyday-philosophy",
+    title: "Everyday Philosophy",
+    category: "Full-Stack · Publishing",
     year: "2026",
     description:
-      "A real-time stock tracking platform with live price feeds, watchlists, portfolio analytics and interactive charting. Built around a resilient data layer that keeps thousands of tickers in sync.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "WebSockets", "Chart.js"],
-    image: shareMarket,
-    imageAlt: "Share Market dashboard with live lime-green stock charts on a dark interface",
-    github: "https://github.com/sahilbarve",
-    live: "https://github.com/sahilbarve",
+      "A quiet editorial publishing and community platform for everyday essays, reflections and thoughtful discussion. Built with persistent writer accounts, drafts, voting, bookmarks, nested comments and image uploads backed by MongoDB Atlas.",
+    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Vercel"],
+    image: everydayPhilosophy,
+    imageAlt:
+      "Everyday Philosophy editorial publishing platform displayed on a laptop, featuring the hero banner and recent reflections feed",
+    github: "https://github.com/Dispute-Maker/Everyday_Philosophy",
+    live: "https://everydayphilosophy.vercel.app/",
   },
   {
     slug: "storefront",
