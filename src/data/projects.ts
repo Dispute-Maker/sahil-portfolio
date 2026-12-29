@@ -32,8 +32,8 @@ export const projects: Project[] = [
     category: "Full-Stack · Publishing",
     year: "2026",
     description:
-      "A quiet editorial publishing and community platform for everyday essays, reflections and thoughtful discussion. Built with persistent writer accounts, drafts, voting, bookmarks, nested comments and image uploads backed by MongoDB Atlas.",
-    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Vercel"],
+      "A quiet editorial publishing platform for everyday essays and thoughtful discussion. Features Google OAuth 2.0 and email/password login, pen-name profiles, drafts, voting, bookmarks, nested comments and image uploads backed by MongoDB Atlas.",
+    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Google OAuth", "Vercel"],
     image: everydayPhilosophy,
     imageAlt:
       "Everyday Philosophy editorial publishing platform displayed on a laptop, featuring the hero banner and recent reflections feed",
