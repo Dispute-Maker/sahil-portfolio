@@ -1,10 +1,7 @@
 import mindscope from "@/assets/images/mindscope_tablet_showcase_1797267417258.jpg";
 import dentalCare from "@/assets/projects/dental-care.png";
 import everydayPhilosophy from "@/assets/projects/everyday-philosophy.png";
-import storefront from "@/assets/projects/storefront.jpg";
-import taskflow from "@/assets/projects/taskflow.jpg";
 import pulsechat from "@/assets/projects/pulsechat.jpg";
-import draftmind from "@/assets/projects/draftmind.jpg";
 
 // MindScope external links:
 const MINDSCOPE_GITHUB_URL = "https://github.com/Dispute-Maker/MindScope";
@@ -69,31 +66,6 @@ export const projects: Project[] = [
     live: "https://dentalcaredraanya.vercel.app/",
   },
   {
-    slug: "storefront",
-    title: "Storefront",
-    category: "Full-Stack · E-commerce",
-    year: "2025",
-    description:
-      "A minimalist commerce experience with product discovery, cart persistence, secure checkout and an admin panel for inventory. Focused on speed, accessibility and calm visual hierarchy.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Stripe", "Tailwind"],
-    image: storefront,
-    imageAlt: "Storefront e-commerce product grid on a tablet",
-    github: "https://github.com/sahilbarve",
-    live: "https://github.com/sahilbarve",
-  },
-  {
-    slug: "taskflow",
-    title: "TaskFlow",
-    category: "Full-Stack · Productivity",
-    year: "2025",
-    description:
-      "A collaborative kanban workspace with drag-and-drop boards, role-based access, activity history and optimistic updates so teams never wait on the network.",
-    stack: ["React", "Appwrite", "TypeScript", "Zustand", "dnd-kit"],
-    image: taskflow,
-    imageAlt: "TaskFlow kanban board on a desktop monitor",
-    github: "https://github.com/sahilbarve",
-  },
-  {
     slug: "pulsechat",
     title: "PulseChat",
     category: "Full-Stack · Realtime",
@@ -105,17 +77,5 @@ export const projects: Project[] = [
     imageAlt: "PulseChat messaging interface on a smartphone",
     github: "https://github.com/sahilbarve",
     live: "https://github.com/sahilbarve",
-  },
-  {
-    slug: "draftmind",
-    title: "DraftMind",
-    category: "Experiment · AI",
-    year: "2024",
-    description:
-      "An AI-assisted writing editor with inline suggestions, tone controls and version history. An experiment in streaming interfaces and careful, non-intrusive assistance.",
-    stack: ["Next.js", "OpenAI API", "Vercel AI SDK", "PostgreSQL", "Tailwind"],
-    image: draftmind,
-    imageAlt: "DraftMind AI writing editor on a laptop",
-    github: "https://github.com/sahilbarve",
   },
 ];
