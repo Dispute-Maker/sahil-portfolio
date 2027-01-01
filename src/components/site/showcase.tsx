@@ -29,15 +29,17 @@ export function Showcase() {
 
       const anchorY = window.innerHeight * 0.45;
       let next = 0;
+      let bestDistance = Number.POSITIVE_INFINITY;
 
       for (let i = 0; i < els.length; i++) {
         const el = els[i];
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= anchorY) {
+        const centerY = rect.top + rect.height / 2;
+        const distance = Math.abs(centerY - anchorY);
+        if (distance < bestDistance) {
+          bestDistance = distance;
           next = i;
-        } else {
-          break;
         }
       }
 
@@ -131,7 +133,7 @@ export function Showcase() {
                 ref={(el) => {
                   stepRefs.current[i] = el;
                 }}
-                className="w-[84vw] max-w-[21rem] shrink-0 snap-start md:w-auto md:max-w-none md:border-b md:border-border md:py-10 md:first:pt-0 lg:min-h-[70vh] lg:py-16 lg:first:pt-4 lg:last:min-h-0 lg:last:border-b-0"
+                className="w-[84vw] max-w-[21rem] shrink-0 snap-start md:w-auto md:max-w-none md:border-b md:border-border md:py-10 md:first:pt-0 lg:flex lg:min-h-[min(70vh,35rem)] lg:flex-col lg:justify-center lg:py-8 lg:last:border-b-0"
               >
                 <ProjectStep project={project} index={i} active={i === active} />
               </li>

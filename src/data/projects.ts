@@ -5,7 +5,7 @@ import pulsechat from "@/assets/projects/pulsechat.jpg";
 
 // MindScope external links:
 const MINDSCOPE_GITHUB_URL = "https://github.com/Dispute-Maker/MindScope";
-const MINDSCOPE_LIVE_URL = "https://mindscope-6l99.onrender.com";
+const MINDSCOPE_LIVE_URL = "https://mindscopekhushi.netlify.app/";
 
 export type Project = {
   slug: string;
@@ -43,8 +43,19 @@ export const projects: Project[] = [
     category: "Full-Stack · AI Wellness",
     year: "2026",
     description:
-      "An interactive storybook mental wellness platform featuring guided slow breathing, an AI companion chat, and personalized self-reflection assessments. Built around a living hand-painted SVG world, with automated n8n workflows and adaptive cross-device performance.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "n8n", "Gemini API"],
+      "An interactive storybook mental wellness platform featuring voice-guided slow breathing, Khushi (an AI companion chat), and personalized self-reflection assessments with automated email reports. Built with Google OAuth, MongoDB persistence, and Activepieces workflows.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Google OAuth",
+      "Activepieces",
+      "Gemini API",
+      "Netlify",
+    ],
     image: mindscope,
     imageAlt:
       "MindScope interactive storybook mental wellness homepage displayed on a tablet, featuring Khushi and her puppy Sheru in a sunlit meadow",
